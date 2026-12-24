@@ -1,5 +1,6 @@
 package com.minibank.account;
 
+import com.minibank.common.InsufficientBalanceException;
 import jakarta.persistence.*;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -37,6 +38,23 @@ public class Account {
         this.customer = customer;
         this.currency = currency;
         balance=BigDecimal.valueOf(0);
+    }
+
+    public void deposit(BigDecimal amount) {
+        if(amount.compareTo(BigDecimal.ZERO)<=0){
+            throw new IllegalArgumentException("Amount must be positive");
+        }
+       balance = balance.add(amount);
+    }
+
+    public void withdraw(BigDecimal amount) {
+        if(amount.compareTo(BigDecimal.ZERO)<=0){
+            throw new IllegalArgumentException("Amount must be positive");
+        }
+        if(balance.subtract(amount).compareTo(BigDecimal.ZERO)<0){
+            throw new InsufficientBalanceException("Balance is not enough");
+        }
+        balance = balance.subtract(amount);
     }
 
 }

@@ -12,4 +12,9 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
         public ProblemDetail handleNotFound(ResourceNotFoundException ex) {
             return ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, ex.getMessage());
         }
+
+        @ExceptionHandler(InsufficientBalanceException.class)
+        public ProblemDetail handleInsufficientBalance(InsufficientBalanceException ex){
+            return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT,ex.getMessage());
+        }
     }
