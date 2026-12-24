@@ -14,7 +14,11 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
         }
 
         @ExceptionHandler(InsufficientBalanceException.class)
-        public ProblemDetail handleInsufficientBalance(InsufficientBalanceException ex){
+        public ProblemDetail handleInvalidTransfer(InsufficientBalanceException ex){
             return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT,ex.getMessage());
+        }
+        @ExceptionHandler(InvalidTransferException.class)
+        public ProblemDetail handleInvalidTransfer(InvalidTransferException ex){
+            return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST,ex.getMessage());
         }
     }

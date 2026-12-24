@@ -3,6 +3,7 @@ package com.minibank.transfer;
 import com.minibank.account.Account;
 import com.minibank.account.AccountRepository;
 import com.minibank.common.InsufficientBalanceException;
+import com.minibank.common.InvalidTransferException;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -46,7 +47,7 @@ public class TransferServiceTest {
 
 
         assertThatThrownBy(()-> transferService.transfer(new TransferRequest(1L,2L,new BigDecimal("30"))))
-                .isInstanceOf(IllegalArgumentException.class);
+                .isInstanceOf(InvalidTransferException.class);
 
         assertThat(sender.getBalance()).isEqualByComparingTo("100");
         assertThat(receiver.getBalance()).isEqualByComparingTo("20");
@@ -67,6 +68,13 @@ public class TransferServiceTest {
         assertThat(sender.getBalance()).isEqualByComparingTo("100");
         assertThat(receiver.getBalance()).isEqualByComparingTo("20");
 
+    }
+
+    @Test
+    void transfer_intoSameAccount(){
+        assertThatThrownBy(()-> transferService.transfer(new TransferRequest(1L,1L,new BigDecimal("200"))))
+                .isInstanceOf(InvalidTransferException.class);
+        verifyNoInteractions(accountRepository);
     }
 
 
